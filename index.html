@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f8">
+  <title>ตี๋ซักจอง — จองคิวเครื่องซักผ้า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --pink: #ed78a0;
+      --pink-dark: #d94f80;
+      --pink-pale: #fff1f6;
+      --rose: #a64468;
+      --ink: #493743;
+      --muted: #9c8290;
+      --line: #f2dce5;
+      --green: #57bd88;
+      --yellow: #f0bf50;
+      --red: #ee7180;
+      --blue: #70a8f4;
+      --shadow: 0 16px 42px rgba(170, 94, 124, .11);
+      font-family: "Prompt", "Kanit", sans-serif;
+      color: var(--ink);
+      background: #fff9fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 90% 0%, #fff0f5 0, transparent 34rem), #fff9fb; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app-shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; max-width: 1600px; margin: auto; }
+    .sidebar { position: sticky; top: 0; height: 100vh; padding: 28px 18px; border-right: 1px solid #f7e9ef; background: rgba(255,255,255,.82); display: flex; flex-direction: column; z-index: 5; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 30px; }
+    .brand-mark { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; color: white; font-size: 23px; background: linear-gradient(145deg, #f8a9c2, #e86996); box-shadow: 0 8px 18px #ee9bb7aa; }
+    .brand-name { font-family: "Kanit", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -.5px; line-height: 1.15; }
+    .brand-sub { margin-top: 3px; font-size: 11px; color: var(--muted); }
+    .nav-label { padding: 0 12px; margin: 8px 0 10px; text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 600; color: #b6a0ad; }
+    .nav-list { display: grid; gap: 7px; }
+    .nav-btn { position: relative; border: 0; background: transparent; padding: 12px 14px; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #8e7584; text-align: left; font-weight: 500; transition: .18s ease; }
+    .nav-btn:hover { background: #fff5f8; color: var(--rose); }
+    .nav-btn.active { color: var(--pink-dark); background: #fff0f5; box-shadow: inset 3px 0 var(--pink); }
+    .nav-icon { width: 22px; text-align: center; font-size: 17px; }
+    .nav-badge { margin-left: auto; min-width: 21px; padding: 1px 6px; border-radius: 99px; background: var(--pink); color: white; text-align: center; font-size: 11px; }
+    .side-note { margin-top: auto; padding: 17px 15px; border-radius: 17px; color: #895b6e; background: linear-gradient(135deg, #fff1f6, #fff8f4); font-size: 12px; line-height: 1.55; }
+    .side-note strong { display: block; margin-bottom: 4px; color: var(--rose); font-size: 13px; }
+    .main { min-width: 0; padding: 30px clamp(18px, 4vw, 58px) 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 auto 30px; max-width: 1120px; }
+    .eyebrow { color: var(--pink-dark); font-size: 12px; font-weight: 600; letter-spacing: .5px; }
+    .topbar-title { margin: 3px 0 0; font-family: "Kanit", sans-serif; font-size: clamp(22px, 3vw, 30px); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .today-pill { background: white; padding: 9px 13px; border: 1px solid var(--line); border-radius: 30px; color: #8a7080; font-size: 12px; white-space: nowrap; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #ffe4ed; font-size: 18px; }
+    .content { max-width: 1120px; margin: 0 auto; }
+    .page { display: none; animation: appear .24s ease; }
+    .page.active { display: block; }
+    @keyframes appear { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .hero { position: relative; overflow: hidden; min-height: 190px; padding: 29px clamp(22px, 4vw, 42px); border-radius: 25px; color: #fff; background: linear-gradient(112deg, #e8709a 4%, #ef8dad 52%, #f2a4b7 100%); box-shadow: 0 16px 35px #e87fa046; }
+    .hero::after { content: "🫧"; position: absolute; right: 7%; bottom: -34px; font-size: 154px; opacity: .16; transform: rotate(-12deg); }
+    .hero::before { content: "✦"; position: absolute; right: 25%; top: 25px; font-size: 40px; color: #ffe5ed; opacity: .7; }
+    .hero-copy { position: relative; z-index: 1; max-width: 560px; }
+    .hero-kicker { font-size: 12px; opacity: .86; letter-spacing: .5px; }
+    .hero h2 { margin: 7px 0 5px; font-family: "Kanit", sans-serif; font-size: clamp(24px, 4vw, 34px); font-weight: 500; }
+    .hero p { max-width: 430px; margin: 0; color: #fff4f7; font-size: 13px; line-height: 1.7; }
+    .hero-action { margin-top: 17px; padding: 9px 15px; border: 0; border-radius: 11px; color: var(--rose); background: white; font-size: 12px; font-weight: 600; box-shadow: 0 5px 16px #a43d6433; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 30px 0 16px; }
+    .section-heading h2 { margin: 0; font-family: "Kanit", sans-serif; font-size: 21px; font-weight: 500; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px; justify-content: flex-end; color: #8f7a87; font-size: 11px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; }
+    .dot.green { background: var(--green); }.dot.yellow { background: var(--yellow); }.dot.red { background: var(--red); }
+    .washer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .washer-card { border: 1px solid #f4e3ea; border-radius: 19px; padding: 17px; background: rgba(255,255,255,.92); box-shadow: 0 7px 20px rgba(172, 115, 139, .045); transition: transform .2s, box-shadow .2s, border-color .2s; cursor: pointer; }
+    .washer-card:hover { transform: translateY(-3px); border-color: #efb4c8; box-shadow: var(--shadow); }
+    .washer-card.washing { border-color: #f3bac1; }
+    .washer-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .washer-emoji { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; background: #fff1f6; font-size: 24px; }
+    .washer-state { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 20px; background: #f8f6f7; color: #877681; font-size: 10px; white-space: nowrap; }
+    .washer-state.free { background: #ecfaf2; color: #349266; }.washer-state.queue { background: #fff7e4; color: #ab7f21; }.washer-state.washing { background: #fff0f1; color: #cb5264; }
+    .washer-card h3 { margin: 13px 0 2px; font-family: "Kanit", sans-serif; font-size: 18px; font-weight: 500; }
+    .washer-description { color: var(--muted); font-size: 11px; }
+    .washer-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 17px; padding-top: 12px; border-top: 1px solid #f5edf0; }
+    .queue-dots { display: flex; gap: 6px; align-items: center; }
+    .queue-dot { width: 10px; height: 10px; border: 1.5px solid #ded7dc; border-radius: 50%; background: white; }
+    .queue-dot.filled { border-color: var(--blue); background: var(--blue); box-shadow: 0 1px 4px #70a8f466; }
+    .capacity-label { color: #9b8993; font-size: 10px; }
+    .choose-link { color: var(--pink-dark); font-size: 11px; font-weight: 600; }
+    .info-strip { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 13px 15px; border: 1px solid #f6e8ed; border-radius: 14px; background: #fff; color: #937f8a; font-size: 11px; line-height: 1.6; }
+    .info-strip .info-icon { font-size: 16px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 19px; }
+    .stat-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 15px; border: 1px solid #f3e5eb; border-radius: 17px; background: #fff; }
+    .stat-icon { width: 39px; height: 39px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #fff0f5; font-size: 18px; }
+    .stat-label { color: var(--muted); font-size: 10px; }.stat-value { margin-top: 2px; font-family: "Kanit", sans-serif; font-size: 18px; font-weight: 500; }
+    .panel { padding: 21px; border: 1px solid #f1e2e8; border-radius: 20px; background: white; box-shadow: 0 8px 23px rgba(172, 115, 139, .05); }
+    .panel h2 { margin: 0; font-family: "Kanit", sans-serif; font-size: 21px; font-weight: 500; }
+    .panel-subtitle { margin: 4px 0 17px; color: var(--muted); font-size: 12px; }
+    .map-frame { overflow: hidden; width: 100%; height: min(58vh, 500px); min-height: 310px; border: 0; border-radius: 15px; background: #f8f2f4; }
+    .map-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+    .map-address { color: #806b78; font-size: 12px; }
+    .primary-btn, .secondary-btn, .danger-btn { border: 0; border-radius: 11px; padding: 10px 15px; font-size: 12px; font-weight: 600; transition: .16s; }
+    .primary-btn { color: white; background: linear-gradient(135deg, #ea729b, #dc5d89); box-shadow: 0 5px 12px #e0739933; }
+    .primary-btn:hover { filter: brightness(.97); transform: translateY(-1px); }
+    .primary-btn:disabled { cursor: not-allowed; opacity: .5; transform: none; }
+    .secondary-btn { color: var(--rose); background: #fff0f5; }
+    .danger-btn { color: #ba4e62; background: #fff0f1; }
+    .history-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .history-count { padding: 7px 11px; border-radius: 20px; color: var(--rose); background: #fff0f5; font-size: 11px; font-weight: 600; }
+    .history-list { display: grid; gap: 12px; margin-top: 18px; }
+    .booking-row { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 14px; border: 1px solid #f4e8ed; border-radius: 16px; background: #fff; }
+    .booking-machine-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #fff0f5; font-size: 22px; }
+    .booking-title { font-weight: 600; font-size: 13px; }.booking-meta { margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .booking-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; padding: 4px 8px; border-radius: 15px; background: #f8f4f6; color: #887583; font-size: 10px; }
+    .booking-status.waiting { color: #a8791a; background: #fff7df; }.booking-status.paid { color: #39895f; background: #edfaf2; }.booking-status.washing { color: #c65061; background: #fff0f1; }.booking-status.done { color: #397f8a; background: #eaf8fa; }.booking-status.expired { color: #927d88; }
+    .booking-action { min-width: 122px; text-align: right; }
+    .countdown { margin-bottom: 7px; color: var(--pink-dark); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
+    .empty-icon { margin-bottom: 9px; font-size: 35px; }
+    .account-lock { max-width: 440px; margin: 34px auto; text-align: center; }
+    .lock-art { width: 70px; height: 70px; display: grid; place-items: center; margin: 4px auto 15px; border-radius: 24px; background: #fff0f5; font-size: 30px; }
+    .login-form { display: flex; gap: 9px; margin-top: 18px; }
+    .text-input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; outline: 0; color: var(--ink); background: white; }
+    .text-input:focus, .select-input:focus { border-color: #e994af; box-shadow: 0 0 0 3px #fce5ed; }
+    .error-text { min-height: 18px; margin-top: 8px; color: #c45166; font-size: 11px; }
+    .admin-content { display: none; }
+    .admin-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 13px; margin: 17px 0; }
+    .admin-metric { padding: 16px; border: 1px solid #f1e3e9; border-radius: 16px; background: #fff; }
+    .admin-metric span { color: var(--muted); font-size: 11px; }.admin-metric strong { display: block; margin-top: 5px; font-family: "Kanit", sans-serif; font-size: 23px; font-weight: 500; }
+    .admin-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .admin-date-input { width: auto; min-width: 150px; min-height: 38px; padding: 7px 9px; font-size: 12px; }
+    .admin-table-wrap { overflow-x: auto; border: 1px solid #f3e5eb; border-radius: 14px; }
+    .admin-table { width: 100%; border-collapse: collapse; min-width: 480px; text-align: left; }
+    .admin-table th, .admin-table td { padding: 12px 14px; border-bottom: 1px solid #f6edf1; font-size: 12px; }
+    .admin-table th { color: #9a8290; background: #fff9fb; font-weight: 500; }.admin-table tr:last-child td { border-bottom: 0; }
+    .notice-list { display: grid; gap: 8px; max-height: 200px; overflow: auto; }
+    .notice-item { padding: 11px 12px; border-radius: 12px; background: #fff7fa; color: #826c79; font-size: 11px; }
+    .demo-warning { margin-top: 14px; padding: 11px 13px; border-radius: 12px; color: #99732c; background: #fff9e9; font-size: 11px; line-height: 1.6; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(66, 42, 56, .42); backdrop-filter: blur(4px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { position: relative; overflow-y: auto; width: min(100%, 470px); max-height: 93vh; padding: 24px; border: 1px solid #f4dce6; border-radius: 22px; background: #fff; box-shadow: 0 24px 80px #4923373b; animation: appear .2s ease; }
+    .modal-close { position: absolute; top: 13px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fff2f6; color: var(--rose); font-size: 17px; }
+    .modal h2 { margin: 0; font-family: "Kanit", sans-serif; font-weight: 500; font-size: 22px; }
+    .modal-subtitle { margin: 4px 0 17px; color: var(--muted); font-size: 12px; }
+    .field-label { display: block; margin: 13px 0 6px; color: #725d6a; font-size: 11px; font-weight: 500; }
+    .date-time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    input[type="date"], input[type="time"], .select-input { width: 100%; min-height: 45px; border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; color: var(--ink); background: white; outline: 0; font-size: 13px; }
+    .modal-note { margin: 13px 0; padding: 11px 12px; border-radius: 11px; background: #fff7fa; color: #8e7481; font-size: 11px; line-height: 1.6; }
+    .modal-submit { width: 100%; margin-top: 7px; padding: 12px; }
+    .payment-view { display: none; text-align: center; }
+    .payment-view h3 { margin: 0; font-family: "Kanit", sans-serif; font-size: 19px; font-weight: 500; }
+    .payment-amount { margin: 6px 0 12px; color: var(--pink-dark); font-family: "Kanit", sans-serif; font-size: 27px; font-weight: 600; }
+    .qr-box { display: grid; place-items: center; width: 230px; height: 230px; margin: 0 auto 12px; padding: 10px; border: 1px solid #f1e3e9; border-radius: 15px; background: white; }
+    .qr-box img { max-width: 100%; }
+    .payment-timer { margin: 10px 0; padding: 9px; border-radius: 11px; color: #b65b71; background: #fff1f4; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .payment-help { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .payment-payload { display: none; margin: 8px 0; overflow-wrap: anywhere; color: #8d7a85; font-size: 9px; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 40; max-width: min(360px, calc(100vw - 36px)); padding: 13px 17px; border: 1px solid #f4dce5; border-radius: 13px; background: white; box-shadow: var(--shadow); color: #755666; font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
+    .toast.show { opacity: 1; transform: none; }
+    .mobile-nav { display: none; }
+    @media (max-width: 920px) {
+      .app-shell { grid-template-columns: 215px minmax(0,1fr); }
+      .washer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .admin-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 680px) {
+      .app-shell { display: block; padding-bottom: 75px; }
+      .sidebar { display: none; }
+      .main { padding: 18px 15px 28px; }
+      .topbar { margin-bottom: 18px; }
+      .topbar-title { font-size: 24px; }
+      .today-pill { display: none; }
+      .hero { min-height: 180px; padding: 23px 20px; border-radius: 21px; }
+      .hero::after { right: -15px; font-size: 120px; }
+      .hero::before { right: 20%; }
+      .washer-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .washer-card { padding: 13px; border-radius: 16px; }
+      .washer-state { padding: 4px 6px; font-size: 9px; }
+      .washer-emoji { width: 39px; height: 39px; font-size: 20px; }
+      .washer-card h3 { font-size: 16px; }
+      .washer-description { font-size: 10px; }
+      .washer-footer { margin-top: 13px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .legend { justify-content: flex-start; }
+      .stats-row { gap: 8px; }
+      .stat-card { align-items: start; flex-direction: column; gap: 7px; padding: 11px; }
+      .stat-icon { width: 32px; height: 32px; font-size: 15px; }
+      .stat-value { font-size: 16px; }
+      .booking-row { grid-template-columns: 39px minmax(0,1fr); gap: 9px; padding: 12px; }
+      .booking-machine-icon { width: 38px; height: 38px; }
+      .booking-action { grid-column: 2; text-align: left; }
+      .map-meta { align-items: flex-start; flex-direction: column; }
+      .mobile-nav { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(4,1fr); padding: 8px 5px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid #f2e3e9; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
+      .mobile-nav .nav-btn { display: flex; flex-direction: column; gap: 2px; justify-content: center; padding: 6px 2px; border-radius: 10px; text-align: center; font-size: 9px; }
+      .mobile-nav .nav-btn.active { box-shadow: none; background: #fff0f5; }
+      .mobile-nav .nav-icon { font-size: 17px; }
+      .mobile-nav .nav-badge { position: absolute; top: 2px; right: 21%; min-width: 16px; padding: 0 4px; font-size: 9px; }
+      .admin-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .admin-top { align-items: start; }
+    }
+    @media (max-width: 370px) {
+      .washer-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 23px; }
+      .date-time-row { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🫧</div>
+        <div><div class="brand-name">ตี๋ซักจอง</div><div class="brand-sub">ซักง่าย จองสบาย ✨</div></div>
+      </div>
+      <div class="nav-label">เมนูหลัก</div>
+      <nav class="nav-list" aria-label="เมนูหลัก">
+        <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>หน้าหลัก</button>
+        <button class="nav-btn" data-page="map"><span class="nav-icon">⌖</span>แผนที่</button>
+        <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span>ประวัติ<span class="nav-badge" id="nav-count" hidden>0</span></button>
+        <button class="nav-btn" data-page="account"><span class="nav-icon">♡</span>บัญชีร้าน</button>
+      </nav>
+      <div class="side-note"><strong>ซักสะอาด หอมฟุ้ง 🌸</strong>เลือกเครื่องและเวลาที่สะดวก แล้วจองคิวได้เลย</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ยินดีต้อนรับสู่ร้าน</div><h1 class="topbar-title" id="page-title">จองคิวซักผ้า</h1></div>
+        <div class="topbar-right"><div class="today-pill" id="today-label"></div><div class="avatar" aria-hidden="true">🧺</div></div>
+      </header>
+      <div class="content">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="hero-kicker">WASH • RELAX • REPEAT</div>
+              <h2>ผ้าสะอาด ใจฟูทุกวัน 💗</h2>
+              <p>เลือกเครื่องซักผ้าที่ว่าง จองเวลา แล้วแวะมาซักผ้าได้ตามสบาย</p>
+              <button class="hero-action" data-go="map">ดูตำแหน่งร้าน <span>→</span></button>
+            </div>
+          </div>
+          <div class="section-heading">
+            <div><h2>เครื่องซักผ้าของเรา</h2><p>แตะเครื่องเพื่อเลือกวันและเวลาที่ต้องการ</p></div>
+            <div class="legend">
+              <span class="legend-item"><i class="dot green"></i>ว่าง</span>
+              <span class="legend-item"><i class="dot yellow"></i>มีคิวจอง</span>
+              <span class="legend-item"><i class="dot red"></i>กำลังซัก</span>
+            </div>
+          </div>
+          <div class="washer-grid" id="washer-grid"></div>
+          <div class="info-strip"><span class="info-icon">💡</span><span>แต่ละเครื่องรับคิวได้สูงสุด 4 คิว จุดสีน้ำเงินแสดงจำนวนคิวที่ยืนยันแล้ว ส่วนคิวที่ยังไม่ชำระจะยังไม่นับเป็นการจอง</span></div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-icon">🧺</div><div><div class="stat-label">เครื่องทั้งหมด</div><div class="stat-value">5 เครื่อง</div></div></div>
+            <div class="stat-card"><div class="stat-icon">🌷</div><div><div class="stat-label">คุณใช้งานแล้ว</div><div class="stat-value" id="home-uses">0 ครั้ง</div></div></div>
+            <div class="stat-card"><div class="stat-icon">✨</div><div><div class="stat-label">จองคิวได้สูงสุด</div><div class="stat-value">4 คิว / เครื่อง</div></div></div>
+          </div>
+        </section>
+        <section class="page" id="page-map">
+          <div class="panel">
+            <h2>แวะมาหาเราได้เลย 📍</h2>
+            <p class="panel-subtitle">ตำแหน่งร้านตี๋ซักจองบน Google Maps</p>
+            <iframe class="map-frame" id="map-frame" title="แผนที่ร้านตี๋ซักจอง" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-meta"><div class="map-address">📍 พิกัดร้าน: 18.3441376, 99.3969493</div><a class="primary-btn" id="map-link" target="_blank" rel="noopener noreferrer">เปิด Google Maps ↗</a></div>
+          </div>
+        </section>
+        <section class="page" id="page-history">
+          <div class="panel">
+            <div class="history-head"><div><h2>ประวัติการใช้งาน 💗</h2><p class="panel-subtitle" style="margin-bottom:0">ดูคิวจองและสถานะการซักของคุณ</p></div><div class="history-count" id="usage-count">0 ครั้ง</div></div>
+            <div class="history-list" id="history-list"></div>
+          </div>
+        </section>
+        <section class="page" id="page-account">
+          <div class="panel account-lock" id="account-lock">
+            <div class="lock-art">🔐</div><h2>บัญชีเจ้าของร้าน</h2>
+            <p class="panel-subtitle">กรอกรหัสเพื่อดูยอดจองและรายได้</p>
+            <form class="login-form" id="login-form"><input class="text-input" id="admin-code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="รหัสเจ้าของร้าน" aria-label="รหัสเจ้าของร้าน"><button class="primary-btn" type="submit">เข้าสู่ระบบ</button></form>
+            <div class="error-text" id="login-error"></div>
+          </div>
+          <div class="admin-content" id="admin-content">
+            <div class="admin-top"><div><h2 style="font-family:Kanit,sans-serif;font-weight:500;margin:0">ภาพรวมร้าน 📊</h2><p class="panel-subtitle" id="admin-date"></p><label class="field-label" for="admin-day">เลือกวันที่ดูข้อมูล</label><input class="admin-date-input" id="admin-day" type="date"></div><button class="secondary-btn" id="logout-btn">ออกจากระบบ</button></div>
+            <div class="admin-metrics">
+              <div class="admin-metric"><span>คิวตามวันที่เลือก</span><strong id="admin-bookings">0 คิว</strong></div>
+              <div class="admin-metric"><span>รายได้ที่ชำระในวันนั้น</span><strong id="admin-revenue">฿0</strong></div>
+              <div class="admin-metric"><span>แรงดันไฟฟ้า (ค่าตัวอย่าง)</span><strong>220 V</strong></div>
+            </div>
+            <div class="panel" style="padding:17px;margin-bottom:14px"><h2 style="font-size:17px;margin-bottom:12px">จำนวนจองแยกตามเครื่อง</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>เครื่อง</th><th>คิววันนั้น</th><th>กำลังซักตอนนี้</th><th>คิวที่รอตอนนี้</th></tr></thead><tbody id="admin-machine-rows"></tbody></table></div></div>
+            <div class="panel" style="padding:17px"><h2 style="font-size:17px;margin-bottom:4px">แจ้งเตือนการชำระเงิน</h2><p class="panel-subtitle">แสดงรายการที่ยืนยันการชำระในเบราว์เซอร์นี้</p><div class="notice-list" id="notice-list"></div></div>
+            <div class="demo-warning">โหมดเดโม: การกดยืนยันชำระเงินเป็นการจำลองเท่านั้น ยังไม่มีระบบตรวจเงินเข้าจากธนาคารหรือแจ้งเตือนข้ามอุปกรณ์ และรหัสนี้เก็บในหน้าเว็บ จึงไม่ควรใช้เป็นระบบจริงโดยไม่มี backend</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="เมนูหลักบนมือถือ">
+    <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>หน้าหลัก</button>
+    <button class="nav-btn" data-page="map"><span class="nav-icon">⌖</span>แผนที่</button>
+    <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span>ประวัติ<span class="nav-badge" id="mobile-nav-count" hidden>0</span></button>
+    <button class="nav-btn" data-page="account"><span class="nav-icon">♡</span>บัญชี</button>
+  </nav>
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="ปิด">×</button>
+      <div id="booking-form-view">
+        <h2 id="modal-heading">จองเครื่องซักผ้า</h2>
+        <p class="modal-subtitle" id="modal-machine-label">เลือกวันและเวลาได้เลย</p>
+        <label class="field-label" for="booking-date">วันที่ต้องการจอง</label>
+        <input id="booking-date" type="date">
+        <div class="date-time-row">
+          <div><label class="field-label" for="booking-time">เวลา (รูปแบบชั่วโมง:นาที)</label><input id="booking-time" type="time" step="300"></div>
+          <div><label class="field-label" for="booking-cycle">โปรแกรมซัก</label><select class="select-input" id="booking-cycle"><option value="40">ซักปกติ · 40 นาที</option></select></div>
+        </div>
+        <div class="modal-note">🫧 ค่าซัก <strong>฿30</strong> ต่อรอบ · หลังชำระมีเวลา 15 นาทีเพื่อมาถึงร้าน หากไม่กดยืนยันการมาถึง คิวจะหมดอายุ</div>
+        <button class="primary-btn modal-submit" id="create-booking">ดำเนินการชำระเงิน · ฿30</button>
+      </div>
+      <div class="payment-view" id="payment-view">
+        <h3>สแกนเพื่อชำระเงิน 💳</h3>
+        <div class="payment-amount">฿30.00</div>
+        <div class="qr-box" id="qr-box" aria-label="PromptPay QR code"></div>
+        <div class="payment-timer">กรุณาชำระภายใน <strong id="payment-countdown">01:00</strong></div>
+        <p class="payment-help">เปิดแอปธนาคารแล้วสแกน QR นี้ จากนั้นกดยืนยันจำลองด้านล่างเพื่อทดลองขั้นตอนต่อไป</p>
+        <div class="payment-payload" id="payment-payload"></div>
+        <button class="primary-btn modal-submit" id="confirm-payment">ฉันชำระแล้ว · ยืนยันแบบเดโม</button>
+        <button class="secondary-btn modal-submit" id="cancel-payment" style="margin-top:8px">ยกเลิกคิวนี้</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "tee-wash-bookings-v1";
+      const NOTICES_KEY = "tee-wash-notices-v1";
+      const OWNER_CODE = "85408648";
+      const PROMPTPAY_ID = "1630700118864";
+      const PRICE = 30;
+      const MACHINE_COUNT = 5;
+      const QUEUE_LIMIT = 4;
+      const machines = Array.from({ length: MACHINE_COUNT }, function (_, index) {
+        return { id: index + 1, name: "เครื่องซักผ้า " + String(index + 1).padStart(2, "0"), capacity: "ถังซัก 12 กก." };
+      });
+      let bookings = readStorage(STORAGE_KEY, []);
+      let notices = readStorage(NOTICES_KEY, []);
+      let selectedMachine = null;
+      let pendingBookingId = null;
+      let activePage = "home";
+      let toastTimer = null;
+      const pageTitles = { home: "จองคิวซักผ้า", map: "แผนที่ร้าน", history: "ประวัติการใช้งาน", account: "บัญชีเจ้าของร้าน" };
+
+      function readStorage(key, fallback) {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || "null");
+          return Array.isArray(value) ? value : fallback;
+        } catch (error) {
+          console.error("Unable to read saved app data:", error);
+          return fallback;
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+          localStorage.setItem(NOTICES_KEY, JSON.stringify(notices));
+        } catch (error) {
+          showToast("บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์");
+          console.error("Unable to save app data:", error);
+        }
+      }
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+        });
+      }
+      function dateKey(date) {
+        const d = date instanceof Date ? date : new Date(date);
+        return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+      }
+      function formatDate(value) {
+        return new Intl.DateTimeFormat("th-TH", { dateStyle: "medium" }).format(new Date(value));
+      }
+      function formatTime(value) {
+        return new Intl.DateTimeFormat("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(value));
+      }
+      function usageCount() {
+        return bookings.filter(function (booking) { return booking.status !== "pending" && booking.status !== "expired" && booking.status !== "cancelled"; }).length;
+      }
+      function activeQueue(machineId) {
+        return bookings.filter(function (booking) { return booking.machineId === machineId && ["reserved", "washing"].includes(booking.status); });
+      }
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+      }
+      function renderNavCount() {
+        const count = bookings.filter(function (booking) { return booking.status === "reserved" || booking.status === "washing"; }).length;
+        ["nav-count", "mobile-nav-count"].forEach(function (id) {
+          const badge = document.getElementById(id);
+          badge.textContent = count;
+          badge.hidden = count === 0;
+        });
+      }
+      function renderMachines() {
+        const grid = document.getElementById("washer-grid");
+        grid.innerHTML = machines.map(function (machine) {
+          const active = activeQueue(machine.id);
+          const washing = active.some(function (booking) { return booking.status === "washing"; });
+          const queued = active.filter(function (booking) { return booking.status === "reserved"; }).length;
+          const state = washing ? "washing" : queued ? "queue" : "free";
+          const stateText = washing ? "กำลังซัก" : queued ? "มีคิวจอง" : "ว่าง";
+          const dots = Array.from({ length: QUEUE_LIMIT }, function (_, index) {
+            return '<i class="queue-dot ' + (index < active.length ? "filled" : "") + '"></i>';
+          }).join("");
+          return '<article class="washer-card ' + state + '" data-machine="' + machine.id + '" tabindex="0" role="button" aria-label="จอง' + machine.name + '">' +
+            '<div class="washer-top"><div class="washer-emoji">🧺</div><div class="washer-state ' + state + '"><i class="dot ' + (washing ? "red" : queued ? "yellow" : "green") + '"></i>' + stateText + '</div></div>' +
+            '<h3>' + machine.name + '</h3><div class="washer-description">' + machine.capacity + ' · รอบละ 40 นาที</div>' +
+            '<div class="washer-footer"><div class="queue-dots" aria-label="คิว ' + active.length + ' จาก 4">' + dots + '</div><span class="capacity-label">' + active.length + '/' + QUEUE_LIMIT + ' คิว</span></div>' +
+            '<div style="display:flex;justify-content:flex-end;margin-top:8px"><span class="choose-link">เลือกจอง →</span></div></article>';
+        }).join("");
+        grid.querySelectorAll(".washer-card").forEach(function (card) {
+          card.addEventListener("click", function () { openBooking(Number(card.dataset.machine)); });
+          card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openBooking(Number(card.dataset.machine)); }
+          });
+        });
+      }
+      function statusPresentation(booking) {
+        if (booking.status === "pending") return { text: "รอชำระเงิน", style: "waiting" };
+        if (booking.status === "reserved") return { text: "ชำระแล้ว · รอมาถึงร้าน", style: "paid" };
+        if (booking.status === "washing") return { text: "กำลังซัก", style: "washing" };
+        if (booking.status === "completed") return { text: "ผ้าของคุณซักเสร็จแล้ว", style: "done" };
+        if (booking.status === "expired") return { text: "หมดเวลาชำระ / ยืนยันคิว", style: "expired" };
+        return { text: "ยกเลิกคิว", style: "expired" };
+      }
+      function remaining(ms) {
+        const seconds = Math.max(0, Math.ceil(ms / 1000));
+        const minutes = Math.floor(seconds / 60);
+        return String(minutes).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+      }
+      function renderHistory() {
+        const list = document.getElementById("history-list");
+        const sorted = bookings.slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
+        document.getElementById("usage-count").textContent = usageCount() + " ครั้ง";
+        document.getElementById("home-uses").textContent = usageCount() + " ครั้ง";
+        renderNavCount();
+        if (!sorted.length) {
+          list.innerHTML = '<div class="empty-state"><div class="empty-icon">🧺</div><div>ยังไม่มีประวัติการจอง</div><div style="font-size:11px;margin-top:5px">เลือกเครื่องซักผ้าเพื่อเริ่มจองคิวแรกของคุณ</div></div>';
+          return;
+        }
+        list.innerHTML = sorted.map(function (booking) {
+          const machine = machines.find(function (item) { return item.id === booking.machineId; });
+          const presentation = statusPresentation(booking);
+          let countdown = "";
+          let action = "";
+          if (booking.status === "reserved") {
+            const until = booking.arrivalDeadline - Date.now();
+            countdown = '<div class="countdown">มาถึงภายใน ' + remaining(until) + '</div>';
+            action = '<button class="primary-btn arrive-btn" data-id="' + escapeHtml(booking.id) + '">ฉันมาถึงแล้ว</button>';
+          } else if (booking.status === "washing") {
+            countdown = '<div class="countdown">ซักเสร็จใน ' + remaining(booking.washDeadline - Date.now()) + '</div>';
+          }
+          return '<article class="booking-row"><div class="booking-machine-icon">🧺</div><div><div class="booking-title">' + escapeHtml(machine ? machine.name : "เครื่องซักผ้า") + '</div>' +
+            '<div class="booking-meta">' + escapeHtml(formatDate(booking.scheduledAt)) + ' · ' + escapeHtml(formatTime(booking.scheduledAt)) + ' · ฿' + PRICE + '</div>' +
+            '<span class="booking-status ' + presentation.style + '">' + presentation.text + '</span></div>' +
+            '<div class="booking-action">' + countdown + action + '</div></article>';
+        }).join("");
+        list.querySelectorAll(".arrive-btn").forEach(function (button) {
+          button.addEventListener("click", function () { arriveAtStore(button.dataset.id); });
+        });
+      }
+      function renderAdmin() {
+        if (sessionStorage.getItem("tee-wash-admin") !== "true") return;
+        const selectedDay = document.getElementById("admin-day").value || dateKey(new Date());
+        document.getElementById("admin-date").textContent = new Intl.DateTimeFormat("th-TH", { dateStyle: "full" }).format(new Date(selectedDay + "T00:00:00"));
+        const dayBookings = bookings.filter(function (booking) { return dateKey(booking.scheduledAt) === selectedDay && booking.status !== "pending" && booking.status !== "cancelled" && booking.status !== "expired"; });
+        const revenue = bookings.filter(function (booking) { return booking.paidAt && dateKey(booking.paidAt) === selectedDay; }).length * PRICE;
+        document.getElementById("admin-bookings").textContent = dayBookings.length + " คิว";
+        document.getElementById("admin-revenue").textContent = "฿" + revenue.toLocaleString("th-TH");
+        document.getElementById("admin-machine-rows").innerHTML = machines.map(function (machine) {
+          const total = dayBookings.filter(function (booking) { return booking.machineId === machine.id; }).length;
+          const active = activeQueue(machine.id);
+          return "<tr><td>" + machine.name + "</td><td>" + total + " คิว</td><td>" + active.filter(function (booking) { return booking.status === "washing"; }).length + "</td><td>" + active.filter(function (booking) { return booking.status === "reserved"; }).length + "</td></tr>";
+        }).join("");
+        const noticeList = document.getElementById("notice-list");
+        noticeList.innerHTML = notices.length ? notices.slice(0, 30).map(function (notice) {
+          return '<div class="notice-item">💰 ' + escapeHtml(notice.message) + '<br><span style="font-size:10px;color:#a38d99">' + escapeHtml(new Intl.DateTimeFormat("th-TH", { dateStyle: "short", timeStyle: "short" }).format(new Date(notice.createdAt))) + '</span></div>';
+        }).join("") : '<div class="empty-state" style="padding:17px">ยังไม่มีการชำระเงินในโหมดเดโม</div>';
+      }
+      function renderAll() {
+        renderMachines();
+        renderHistory();
+        renderAdmin();
+      }
+      function navigate(page) {
+        activePage = page;
+        document.querySelectorAll(".page").forEach(function (section) { section.classList.toggle("active", section.id === "page-" + page); });
+        document.querySelectorAll(".nav-btn[data-page]").forEach(function (button) { button.classList.toggle("active", button.dataset.page === page); });
+        document.getElementById("page-title").textContent = pageTitles[page];
+        if (page === "account") updateAccountVisibility();
+        if (page === "history") renderHistory();
+      }
+      function updateAccountVisibility() {
+        const isAdmin = sessionStorage.getItem("tee-wash-admin") === "true";
+        document.getElementById("account-lock").style.display = isAdmin ? "none" : "block";
+        document.getElementById("admin-content").style.display = isAdmin ? "block" : "none";
+        renderAdmin();
+      }
+      function openBooking(machineId) {
+        const active = activeQueue(machineId);
+        if (active.length >= QUEUE_LIMIT) {
+          showToast("เครื่องนี้มีคิวเต็ม 4 คิวแล้ว ลองเลือกเครื่องอื่นนะคะ");
+          return;
+        }
+        selectedMachine = machines.find(function (machine) { return machine.id === machineId; });
+        document.getElementById("modal-machine-label").textContent = selectedMachine.name + " · " + selectedMachine.capacity;
+        document.getElementById("booking-date").min = dateKey(new Date());
+        document.getElementById("booking-date").value = dateKey(new Date());
+        const now = new Date();
+        now.setMinutes(Math.ceil(now.getMinutes() / 5) * 5, 0, 0);
+        document.getElementById("booking-time").value = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        document.getElementById("booking-form-view").style.display = "block";
+        document.getElementById("payment-view").style.display = "none";
+        document.getElementById("booking-modal").classList.add("open");
+      }
+      function closeModal() {
+        document.getElementById("booking-modal").classList.remove("open");
+      }
+      function tlv(tag, value) {
+        const text = String(value);
+        return tag + String(text.length).padStart(2, "0") + text;
+      }
+      function crc16(payload) {
+        let crc = 0xffff;
+        for (let index = 0; index < payload.length; index += 1) {
+          crc ^= payload.charCodeAt(index) << 8;
+          for (let bit = 0; bit < 8; bit += 1) crc = crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1;
+          crc &= 0xffff;
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+      }
+      function makePromptPayPayload(reference) {
+        const account = tlv("00", "A000000677010111") + tlv("02", PROMPTPAY_ID);
+        const additional = tlv("05", reference.slice(0, 25));
+        const body = tlv("00", "01") + tlv("01", "11") + tlv("29", account) +
+          tlv("53", "764") + tlv("54", PRICE.toFixed(2)) + tlv("58", "TH") + tlv("62", additional) + "6304";
+        return body + crc16(body);
+      }
+      function createPaymentQr(booking) {
+        const box = document.getElementById("qr-box");
+        const payload = makePromptPayPayload(booking.id.replace(/[^A-Z0-9]/gi, "").slice(0, 20));
+        document.getElementById("payment-payload").textContent = payload;
+        box.innerHTML = "";
+        if (typeof QRCode === "undefined") {
+          box.innerHTML = '<div style="padding:10px;color:#987f8d;font-size:11px;line-height:1.6">โหลดตัวสร้าง QR ไม่สำเร็จ<br>โปรดเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่</div>';
+          return false;
+        }
+        try {
+          new QRCode(box, { text: payload, width: 205, height: 205, colorDark: "#33262e", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+          return true;
+        } catch (error) {
+          console.error("Unable to create PromptPay QR:", error);
+          box.innerHTML = '<div style="padding:10px;color:#987f8d;font-size:11px">สร้าง QR ไม่สำเร็จ โปรดลองใหม่</div>';
+          return false;
+        }
+      }
+      function createBooking() {
+        if (!selectedMachine) return;
+        const date = document.getElementById("booking-date").value;
+        const time = document.getElementById("booking-time").value;
+        if (!date || !time) { showToast("กรุณาเลือกวันที่และเวลา"); return; }
+        const scheduledAt = new Date(date + "T" + time + ":00");
+        if (Number.isNaN(scheduledAt.getTime()) || scheduledAt.getTime() < Date.now() - 60000) {
+          showToast("กรุณาเลือกวันและเวลาที่ยังมาไม่ถึง");
+          return;
+        }
+        if (new Date(date + "T00:00:00").getTime() < new Date(dateKey(new Date()) + "T00:00:00").getTime()) {
+          showToast("ไม่สามารถเลือกวันที่ผ่านมาแล้วได้");
+          return;
+        }
+        const active = activeQueue(selectedMachine.id);
+        if (active.length >= QUEUE_LIMIT) { showToast("คิวเต็มแล้ว กรุณาเลือกเครื่องอื่น"); closeModal(); return; }
+        const booking = {
+          id: "TW" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(),
+          machineId: selectedMachine.id,
+          scheduledAt: scheduledAt.getTime(),
+          createdAt: Date.now(),
+          paymentDeadline: Date.now() + 60000,
+          status: "pending",
+          paidAt: null,
+          arrivalDeadline: null,
+          washDeadline: null
+        };
+        bookings.push(booking);
+        pendingBookingId = booking.id;
+        saveState();
+        document.getElementById("booking-form-view").style.display = "none";
+        document.getElementById("payment-view").style.display = "block";
+        createPaymentQr(booking);
+        renderAll();
+      }
+      function expireBooking(booking, reason) {
+        booking.status = "expired";
+        booking.expiredAt = Date.now();
+        saveState();
+        renderAll();
+        if (reason) showToast(reason);
+        if (pendingBookingId === booking.id) closeModal();
+      }
+      function confirmPayment() {
+        const booking = bookings.find(function (item) { return item.id === pendingBookingId; });
+        if (!booking || booking.status !== "pending") { closeModal(); return; }
+        if (Date.now() >= booking.paymentDeadline) {
+          expireBooking(booking, "หมดเวลาชำระเงิน คิวนี้ไม่ได้ถูกจอง");
+          return;
+        }
+        booking.status = "reserved";
+        booking.paidAt = Date.now();
+        booking.arrivalDeadline = Date.now() + 15 * 60 * 1000;
+        const machine = machines.find(function (item) { return item.id === booking.machineId; });
+        const notice = { createdAt: Date.now(), message: "ยืนยันชำระเงิน ฿" + PRICE + " · " + machine.name + " · (โหมดเดโม)" };
+        notices.unshift(notice);
+        saveState();
+        closeModal();
+        renderAll();
+        showToast("ยืนยันการชำระแบบเดโมแล้ว มีเวลา 15 นาทีเพื่อมาถึงร้าน");
+        pendingBookingId = null;
+        if (sessionStorage.getItem("tee-wash-admin") === "true" && "Notification" in window && Notification.permission === "granted") {
+          new Notification("ตี๋ซักจอง: มีการชำระเงิน (เดโม)", { body: notice.message });
+        }
+      }
+      function arriveAtStore(id) {
+        const booking = bookings.find(function (item) { return item.id === id; });
+        if (!booking || booking.status !== "reserved") return;
+        if (Date.now() >= booking.arrivalDeadline) {
+          expireBooking(booking, "หมดเวลายืนยันการมาถึง คิวถูกยกเลิก");
+          return;
+        }
+        const running = bookings.some(function (item) { return item.machineId === booking.machineId && item.status === "washing"; });
+        if (running) { showToast("เครื่องนี้กำลังซักอยู่ กรุณารอให้รอบปัจจุบันเสร็จก่อน"); return; }
+        booking.status = "washing";
+        booking.arrivedAt = Date.now();
+        booking.washDeadline = Date.now() + 40 * 60 * 1000;
+        saveState();
+        renderAll();
+        showToast("เริ่มซักแล้ว ใช้เวลาประมาณ 40 นาที 🫧");
+      }
+      function processTimers() {
+        const now = Date.now();
+        let changed = false;
+        bookings.forEach(function (booking) {
+          if (booking.status === "pending" && now >= booking.paymentDeadline) {
+            booking.status = "expired";
+            booking.expiredAt = now;
+            changed = true;
+            if (pendingBookingId === booking.id) {
+              closeModal();
+              pendingBookingId = null;
+              showToast("หมดเวลาชำระเงิน คิวนี้ไม่ได้ถูกจอง");
+            }
+          } else if (booking.status === "reserved" && now >= booking.arrivalDeadline) {
+            booking.status = "expired";
+            booking.expiredAt = now;
+            changed = true;
+            showToast("คิวจองหมดเวลา เนื่องจากยังไม่ได้ยืนยันการมาถึง");
+          } else if (booking.status === "washing" && now >= booking.washDeadline) {
+            booking.status = "completed";
+            booking.completedAt = now;
+            changed = true;
+            showToast("ผ้าของคุณซักเสร็จแล้ว ✨");
+          }
+        });
+        if (changed) saveState();
+        if (activePage === "history" || changed) renderAll();
+        if (pendingBookingId) {
+          const pending = bookings.find(function (booking) { return booking.id === pendingBookingId; });
+          if (pending && pending.status === "pending") document.getElementById("payment-countdown").textContent = remaining(pending.paymentDeadline - now);
+        }
+      }
+      document.querySelectorAll(".nav-btn[data-page]").forEach(function (button) {
+        button.addEventListener("click", function () { navigate(button.dataset.page); });
+      });
+      document.querySelectorAll("[data-go]").forEach(function (button) {
+        button.addEventListener("click", function () { navigate(button.dataset.go); });
+      });
+      document.getElementById("create-booking").addEventListener("click", createBooking);
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("booking-modal").addEventListener("click", function (event) {
+        if (event.target.id === "booking-modal" && !pendingBookingId) closeModal();
+      });
+      document.getElementById("confirm-payment").addEventListener("click", confirmPayment);
+      document.getElementById("cancel-payment").addEventListener("click", function () {
+        const booking = bookings.find(function (item) { return item.id === pendingBookingId; });
+        if (booking && booking.status === "pending") { booking.status = "cancelled"; saveState(); renderAll(); }
+        pendingBookingId = null;
+        closeModal();
+      });
+      document.getElementById("login-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const code = document.getElementById("admin-code").value;
+        if (code === OWNER_CODE) {
+          sessionStorage.setItem("tee-wash-admin", "true");
+          document.getElementById("admin-code").value = "";
+          document.getElementById("login-error").textContent = "";
+          updateAccountVisibility();
+          if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+        } else {
+          document.getElementById("login-error").textContent = "รหัสไม่ถูกต้อง ลองตรวจสอบแล้วกรอกอีกครั้ง";
+        }
+      });
+      document.getElementById("logout-btn").addEventListener("click", function () {
+        sessionStorage.removeItem("tee-wash-admin");
+        updateAccountVisibility();
+      });
+      document.getElementById("admin-day").value = dateKey(new Date());
+      document.getElementById("admin-day").addEventListener("change", renderAdmin);
+      document.getElementById("today-label").textContent = new Intl.DateTimeFormat("th-TH", { weekday: "short", day: "numeric", month: "short" }).format(new Date());
+      const mapQuery = "18.344137581919245,99.39694929867983";
+      document.getElementById("map-frame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&z=16&output=embed";
+      document.getElementById("map-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery);
+      updateAccountVisibility();
+      renderAll();
+      setInterval(processTimers, 1000);
+    }());
+  </script>
+</body>
+</html>
